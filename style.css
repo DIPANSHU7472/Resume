@@ -1,0 +1,269 @@
+body {
+    background: #181a1b;
+    color: #f1f1f1;
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.hero-section {
+    position: relative;
+    width: 100vw;
+    min-height: 380px;
+    background: linear-gradient(120deg, #23272a 60%, #00e6d0 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 70% 30%, #00e6d044 0%, transparent 70%),
+                radial-gradient(circle at 20% 80%, #00e6d088 0%, transparent 70%);
+    z-index: 1;
+    pointer-events: none;
+    animation: bg-move 10s infinite alternate linear;
+}
+
+@keyframes bg-move {
+    0% { background-position: 70% 30%, 20% 80%; }
+    100% { background-position: 60% 40%, 30% 70%; }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 0 40px 0;
+}
+
+.profile-pic {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00e6d0 60%, #23272a 100%);
+    box-shadow: 0 4px 32px #00e6d088;
+    margin-right: 24px;
+    border: 4px solid #fff2;
+    background-image: url('https://ui-avatars.com/api/?name=Dipanshu+Singh&background=23272a&color=00e6d0&size=280');
+    background-size: cover;
+    background-position: center;
+}
+
+.headline {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    color: #fff;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 16px #00e6d088;
+}
+
+.catchy {
+    font-size: 1.3rem;
+    color: #00e6d0;
+    margin-bottom: 18px;
+    font-weight: 500;
+    text-shadow: 0 2px 8px #00e6d044;
+}
+
+.highlight {
+    color: #00e6d0;
+    font-weight: 700;
+}
+
+.contact-info {
+    font-size: 1.1rem;
+    color: #f1f1f1;
+    margin-top: 8px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 40px auto 0 auto;
+    background: #23272a;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    padding: 48px 48px 32px 48px;
+}
+
+.big-section {
+    margin-bottom: 40px;
+    background: #202225;
+    border-radius: 16px;
+    padding: 32px 32px 20px 32px;
+    box-shadow: 0 2px 16px #00e6d022;
+    font-size: 1.2rem;
+    animation: pop-in 1s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+h2 {
+    color: #00e6d0;
+    margin-top: 0;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    font-size: 2rem;
+    border-left: 6px solid #00e6d0;
+    padding-left: 16px;
+}
+
+.edu {
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.projects {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.project-card {
+    background: #23272a;
+    border-radius: 14px;
+    box-shadow: 0 2px 16px #00e6d044;
+    padding: 24px 20px 18px 20px;
+    min-width: 260px;
+    flex: 1 1 320px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    border: 2px solid transparent;
+    outline: none;
+}
+
+.project-card:hover, .project-card:focus {
+    transform: scale(1.05) rotate(-1deg);
+    box-shadow: 0 8px 32px #00e6d088;
+    border: 2px solid #00e6d0;
+}
+
+.project-card h3 {
+    color: #00e6d0;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.certificates {
+    font-size: 1.1rem;
+    margin-left: 0;
+    padding-left: 18px;
+}
+
+.skills-animated {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.skill-bar-name {
+    position: absolute;
+    left: 18px;
+    top: 8px;
+    font-size: 1.1rem;
+    color: #00e6d0;
+    font-weight: 700;
+    z-index: 2;
+    pointer-events: none;
+    background: rgba(24,26,27,0.85);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.skill-bar {
+    position: relative;
+    background: #181a1b;
+    border-radius: 8px;
+    height: 38px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px #00e6d044;
+    margin-bottom: 6px;
+}
+
+/* Remove ::before for skill name, as it's now handled by .skill-bar-name */
+.skill-bar::before {
+    display: none;
+}
+
+.skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00e6d0 60%, #23272a 100%);
+    border-radius: 8px 0 0 8px;
+    transition: width 1.2s cubic-bezier(.68,-0.55,.27,1.55);
+    box-shadow: 0 2px 16px #00e6d088;
+}
+
+.skill-bar-level {
+    position: absolute;
+    right: 18px;
+    top: 8px;
+    font-size: 1.1rem;
+    color: #fff;
+    font-weight: 700;
+    z-index: 2;
+}
+
+a {
+    color: #00e6d0;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(.68,-0.55,.27,1.55), transform 0.8s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes pop-in {
+    0% {
+        transform: scale(0.95) translateY(40px);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 900px) {
+    .container {
+        padding: 16px 8px;
+    }
+    .hero-content {
+        flex-direction: column;
+        gap: 18px;
+        padding: 40px 0 20px 0;
+    }
+    .profile-pic {
+        margin-right: 0;
+        margin-bottom: 12px;
+    }
+    .big-section {
+        padding: 18px 8px 10px 8px;
+    }
+    h2 {
+        font-size: 1.2rem;
+        padding-left: 8px;
+    }
+    .headline {
+        font-size: 1.5rem;
+    }
+} 
